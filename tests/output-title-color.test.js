@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 
-test('all output titles remain clickable in both languages', () => {
+test('output titles are links or explicitly marked drafts in both languages', () => {
   for (const file of ['index.html', 'jp/index.html']) {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
     const start = source.indexOf('<section id="outputs"');
@@ -15,6 +15,10 @@ test('all output titles remain clickable in both languages', () => {
 
     assert.ok(entries.length > 0, `${file} should contain output titles`);
     for (const entry of entries) {
+      if (entry.startsWith('<span class="output-draft">')) {
+        assert.match(entry, /(?:\(In editing\)|（編集中）)<\/span>$/);
+        continue;
+      }
       assert.match(entry, /^<a\b/);
     }
   }
