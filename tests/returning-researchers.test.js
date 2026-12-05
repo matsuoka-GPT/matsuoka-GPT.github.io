@@ -41,7 +41,7 @@ for (const [language, source] of [['English', englishPage], ['Japanese', japanes
   test(`${language} separate page contains the returning researcher content`, () => {
     assert.match(source, /id="returning-researchers-title"/);
     assert.match(source, /zenodo\.23826325/);
-    assert.match(source, /zenodo\.23427988/);
+    assert.match(source, /zenodo\.24850208/);
     assert.match(source, /zenodo\.org\/records\/24488500/);
     assert.match(source, /#cosmology-modeling/);
     assert.match(source, /mailto:matsuoka-gpt@technocratnet\.jp/);
@@ -133,10 +133,10 @@ test('latest update descriptions accurately identify the cosmology category', ()
 
 test('latest cosmology routes point to the new phase transition paper in both languages', () => {
   for (const [language, source, date] of [
-    ['English home', english, 'Nov 24, 2026'],
-    ['English page', englishPage, 'Nov 24, 2026'],
-    ['Japanese home', japanese, '2026年11月24日'],
-    ['Japanese page', japanesePage, '2026年11月24日']
+    ['English home', english, 'Dec 5, 2026'],
+    ['English page', englishPage, 'Dec 5, 2026'],
+    ['Japanese home', japanese, '2026年12月5日'],
+    ['Japanese page', japanesePage, '2026年12月5日']
   ]) {
     const updates = source.match(/<ol class="returning-update-list">[\s\S]*?<\/ol>/)?.[0];
     const pathway = source.match(/<ol class="research-path-list">[\s\S]*?<\/ol>/)?.[0];
@@ -144,11 +144,11 @@ test('latest cosmology routes point to the new phase transition paper in both la
     assert.ok(pathway, `${language} pathway list`);
     assert.ok(updates.split('<li>')[1].includes(date), `${language} newest paper date`);
     assert.deepEqual([...updates.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [
+      'https://doi.org/10.5281/zenodo.24850208',
       'https://zenodo.org/records/24488500',
       'https://doi.org/10.5281/zenodo.23826325',
-      'https://doi.org/10.5281/zenodo.23427988',
     ]);
-    assert.match(pathway, /zenodo\.org\/records\/24488500/);
+    assert.match(pathway, /zenodo\.24850208/);
   }
 });
 

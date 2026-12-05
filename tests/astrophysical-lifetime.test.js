@@ -34,8 +34,8 @@ test('astrophysical lifetime paper leaves the latest returning-researcher record
     assert.ok(updates, `${file} updates list`);
     assert.ok(pathway, `${file} pathway list`);
     assert.equal((updates.match(/<li>/g) || []).length, 3);
-    assert.ok(updates.indexOf('zenodo.23826325') < updates.indexOf('zenodo.23427988'));
+    assert.ok(updates.indexOf('zenodo.24850208') < updates.indexOf('zenodo.org/records/24488500'));
     assert.ok(updates.indexOf('zenodo.org/records/24488500') < updates.indexOf('zenodo.23826325'));
-    assert.match(pathway, /zenodo\.org\/records\/24488500/);
+    assert.match(pathway, /zenodo\.24850208/);
   }
 });

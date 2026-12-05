@@ -31,7 +31,7 @@ test('latest returning-researcher updates roll forward beyond the planetary pape
     const updates = html.match(/<ol class="returning-update-list">[\s\S]*?<\/ol>/)?.[0];
     assert.ok(updates, `${file} updates list`);
     assert.equal((updates.match(/<li>/g) || []).length, 3);
-    assert.ok(updates.indexOf('zenodo.23826325') < updates.indexOf('zenodo.23427988'));
+    assert.ok(updates.indexOf('zenodo.24850208') < updates.indexOf('zenodo.org/records/24488500'));
     assert.ok(updates.indexOf('zenodo.org/records/24488500') < updates.indexOf('zenodo.23826325'));
     assert.doesNotMatch(updates, /zenodo\.23092225/);
   }
