@@ -107,12 +107,12 @@
       transition: all .12s ease;
     }
 
-    #lvtm .outputs-grid > li:has(> #lvtm-report-001){
+    #essays .outputs-grid > li:has(> #essay50){
       position: relative;
       padding-top: 42px;
     }
 
-    #lvtm .outputs-grid > li:has(> #lvtm-report-001)::before{
+    #essays .outputs-grid > li:has(> #essay50)::before{
       content: "NEW UP!";
       position: absolute;
       top: 9px;
