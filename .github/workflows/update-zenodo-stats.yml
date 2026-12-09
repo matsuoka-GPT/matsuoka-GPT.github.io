@@ -2,8 +2,8 @@ name: Update Zenodo statistics
 
 on:
   schedule:
-    # Daily at 07:17, 08:37, and 09:53 JST. Skip if today's data already exists.
-    - cron: "17 22 * * *"
+    # Daily at 06:13, 08:37, and 09:53 JST. Skip if today's data already exists.
+    - cron: "13 21 * * *"
     - cron: "37 23 * * *"
     - cron: "53 0 * * *"
   workflow_dispatch:

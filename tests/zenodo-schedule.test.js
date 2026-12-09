@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const workflow = fs.readFileSync(new URL('../.github/workflows/update-zenodo-stats.yml', `file://${__filename}`), 'utf8');
 
 test('Zenodo statistics workflow provides three staggered daily attempts', () => {
-  assert.match(workflow, /cron: "17 22 \* \* \*"/);
+  assert.match(workflow, /cron: "13 21 \* \* \*"/);
   assert.match(workflow, /cron: "37 23 \* \* \*"/);
   assert.match(workflow, /cron: "53 0 \* \* \*"/);
 });
