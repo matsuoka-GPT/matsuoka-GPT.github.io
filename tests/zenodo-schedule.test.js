@@ -4,19 +4,13 @@ const fs = require('node:fs');
 
 const workflow = fs.readFileSync(new URL('../.github/workflows/update-zenodo-stats.yml', `file://${__filename}`), 'utf8');
 
-test('Zenodo statistics workflow provides three staggered daily attempts', () => {
-  assert.match(workflow, /cron: "13 21 \* \* \*"/);
-  assert.match(workflow, /cron: "37 23 \* \* \*"/);
-  assert.match(workflow, /cron: "53 0 \* \* \*"/);
+test('Zenodo statistics workflow runs on manual dispatch only', () => {
+  assert.match(workflow, /^on:\r?\n  workflow_dispatch:\r?\n\r?\npermissions:/m);
 });
 
-test('scheduled retries share one freshness gate while manual runs remain unconditional', () => {
-  assert.match(workflow, /id: freshness/);
-  assert.match(workflow, /python scripts\/check_zenodo_update_due\.py >> "\$GITHUB_OUTPUT"/);
-  assert.equal(
-    (workflow.match(/github\.event_name == 'workflow_dispatch' \|\| steps\.freshness\.outputs\.should_run == 'true'/g) || []).length,
-    2,
-  );
+test('manual updates collect and commit statistics without overlapping', () => {
+  assert.match(workflow, /run: python scripts\/collect_zenodo_stats\.py/);
+  assert.match(workflow, /uses: stefanzweifel\/git-auto-commit-action@v5/);
   assert.match(workflow, /group: update-zenodo-statistics/);
   assert.match(workflow, /cancel-in-progress: false/);
 });

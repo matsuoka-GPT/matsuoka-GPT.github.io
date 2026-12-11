@@ -1,11 +1,6 @@
 name: Update Zenodo statistics
 
 on:
-  schedule:
-    # Daily at 06:13, 08:37, and 09:53 JST. Skip if today's data already exists.
-    - cron: "13 21 * * *"
-    - cron: "37 23 * * *"
-    - cron: "53 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,16 +22,10 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Check whether today's scheduled update is due
-        id: freshness
-        run: python scripts/check_zenodo_update_due.py >> "$GITHUB_OUTPUT"
-
       - name: Collect Zenodo statistics
-        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.should_run == 'true'
         run: python scripts/collect_zenodo_stats.py
 
       - name: Commit updated Zenodo statistics
-        if: github.event_name == 'workflow_dispatch' || steps.freshness.outputs.should_run == 'true'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update Zenodo statistics"
