@@ -14,7 +14,7 @@
 
     const dashboard = document.createElement("a");
     dashboard.className = "analytics-link";
-    dashboard.href = "/zenodo-stats.html";
+    dashboard.href = document.documentElement.lang === "ja" ? "/zenodo-stats.html?from=jp" : "/zenodo-stats.html";
     dashboard.target = "_blank";
     dashboard.rel = "noopener noreferrer";
     dashboard.innerHTML = '<span aria-hidden="true">📊</span> Zenodo Analytics Dashboard';

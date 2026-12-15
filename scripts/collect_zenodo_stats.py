@@ -670,6 +670,11 @@ def write_dashboard(path: Path, author: str, records: list[ZenodoRecord], genera
   <script type="application/json" id="record-details">{modal_record_data(records)}</script>
   <script>
     (() => {{
+      if (new URLSearchParams(location.search).get('from') === 'jp') {{
+        const home = document.querySelector('.brand-link');
+        home.href = './jp/';
+        home.setAttribute('aria-label', '松岡×GPT思考実験ラボ 日本語トップへ戻る');
+      }}
       const dialog = document.getElementById('record-dialog');
       const details = JSON.parse(document.getElementById('record-details').textContent);
       const closeButton = dialog.querySelector('.dialog-close');
