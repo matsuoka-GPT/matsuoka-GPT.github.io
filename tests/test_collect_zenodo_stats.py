@@ -171,7 +171,12 @@ def test_dashboard_download_ranking_replaces_all_records(tmp_path: Path):
     assert all(f"<td>{rank}</td>" not in default_html for rank in range(11, 14))
     assert all(f"<td>{rank}</td>" in details_html for rank in range(11, 14))
     assert all(f"<td>{rank}</td>" not in details_html for rank in range(1, 11))
-    assert html.count('Record ') == len(records) * 2
+    ranked_titles = re.findall(r'<button class="paper-title"[^>]+data-record-id="([^"]+)">([^<]*)</button>', html)
+    assert ranked_titles == [(record.record_id, record.title) for record in records]
+    detail_match = re.search(r'<script type="application/json" id="record-details">(.*?)</script>', html)
+    assert detail_match is not None
+    details = json.loads(detail_match.group(1))
+    assert {key: item["title"] for key, item in details.items()} == dict(ranked_titles)
 
 
 def test_generated_dashboard_keeps_shared_theme_support(tmp_path: Path):
@@ -334,6 +339,7 @@ def test_mapped_research_categories_cover_expected_sections_once():
     assert mapping["10.5281/zenodo.18159902"] == "Co-Intelligence / Methodology"
     assert mapping["10.5281/zenodo.19053422"] == "Co-Intelligence / Methodology"
     assert mapping["10.5281/zenodo.22288840"] == "Co-Intelligence / Methodology"
+    assert mapping["10.5281/zenodo.22651149"] == "Co-Intelligence / Methodology"
     assert mapping["10.5281/zenodo.18512529"] == "Cognitive Science / Structural Cognition"
     assert mapping["10.5281/zenodo.19583310"] == "Cognitive Science / Structural Cognition"
     assert mapping["10.5281/zenodo.22670067"] == "Social Design / Institutional Structures"
