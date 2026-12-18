@@ -60,3 +60,28 @@
 @media (max-width: 1120px) {
   .lvtm-nav { margin-top: 2.25rem; }
 }
+.lvtm-title-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border-color);
+  border-radius: .875rem;
+  background: var(--card-color);
+}
+
+.lvtm-title-art .lvtm-title-art-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: .17;
+}
+
+[data-theme="dark"] .lvtm-title-art .lvtm-title-art-image { opacity: .25; }
+.lvtm-title-art--top .lvtm-title-art-image { object-position: center top; }
+.lvtm-title-art p { margin: 0; }
+.lvtm-title-art h1 { margin: .55em 0 .45em; }

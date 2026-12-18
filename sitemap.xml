@@ -1000,4 +1000,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://matsuoka-gpt.github.io/lvtm/001-spiritual-healing.html" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://matsuoka-gpt.github.io/jp/lvtm/001-spiritual-healing.html" />
   </url>
+  <url>
+    <loc>https://matsuoka-gpt.github.io/lvtm/002-voynich-manuscript.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matsuoka-gpt.github.io/lvtm/002-voynich-manuscript.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://matsuoka-gpt.github.io/jp/lvtm/002-voynich-manuscript.html" />
+  </url>
+  <url>
+    <loc>https://matsuoka-gpt.github.io/jp/lvtm/002-voynich-manuscript.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matsuoka-gpt.github.io/lvtm/002-voynich-manuscript.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://matsuoka-gpt.github.io/jp/lvtm/002-voynich-manuscript.html" />
+  </url>
 </urlset>
