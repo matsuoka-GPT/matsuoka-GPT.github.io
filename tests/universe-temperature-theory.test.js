@@ -27,7 +27,7 @@ test('temperature theory is classified under BFSSU and DMF cosmology', () => {
   assert.equal(categories.papers[doi], 'Cosmology / BFSSU & DMF');
 });
 
-test('temperature theory remains among the latest returning-researcher records', () => {
+test('temperature theory rolls off the latest returning-researcher records', () => {
   for (const file of ['index.html', 'jp/index.html', 'returning-researchers.html', 'jp/returning-researchers.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     const updates = html.match(/<ol class="returning-update-list">[\s\S]*?<\/ol>/)?.[0];
@@ -36,6 +36,6 @@ test('temperature theory remains among the latest returning-researcher records',
     assert.ok(pathway, `${file} pathway list`);
     assert.equal((updates.match(/<li>/g) || []).length, 3);
     assert.ok(updates.indexOf('zenodo.24850208') < updates.indexOf('zenodo.org/records/24488500'));
-    assert.match(pathway, /zenodo\.24850208/);
+    assert.match(pathway, /zenodo\.25442914/);
   }
 });

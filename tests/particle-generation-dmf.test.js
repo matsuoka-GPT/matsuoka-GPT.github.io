@@ -38,6 +38,6 @@ test('particle-generation paper rolls off the latest returning-researcher record
     assert.equal((updates.match(/<li>/g) || []).length, 3);
     assert.ok(updates.indexOf('zenodo.24850208') < updates.indexOf('zenodo.org/records/24488500'));
     assert.doesNotMatch(updates, /zenodo\.23427988/);
-    assert.match(pathway, /zenodo\.24850208/);
+    assert.match(pathway, /zenodo\.25442914/);
   }
 });
