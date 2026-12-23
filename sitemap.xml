@@ -1010,4 +1010,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://matsuoka-gpt.github.io/lvtm/002-voynich-manuscript.html" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://matsuoka-gpt.github.io/jp/lvtm/002-voynich-manuscript.html" />
   </url>
+  <url><loc>https://matsuoka-gpt.github.io/mvnm/</loc></url>
+  <url><loc>https://matsuoka-gpt.github.io/jp/mvnm/</loc></url>
 </urlset>

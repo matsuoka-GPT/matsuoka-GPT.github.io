@@ -1,5 +1,6 @@
 {
   "categories": [
+    {"name": "Economic Simulation & Research Infrastructure", "match": {"title": ["MVNM-1000"], "doi": ["10.5281/zenodo.25584199"]}},
     {
       "name": "Cosmology / BFSSU & DMF",
       "match": {
