@@ -1,6 +1,7 @@
 {
   "_note": "jp/index.html is the authoritative laboratory classification index. DOI assignments here are extracted from its <details class=\"fold\"> Zenodo output sections and are used as the primary dashboard category source.",
   "papers": {
+    "10.5281/zenodo.25642739": "Economic Simulation & Research Infrastructure",
     "10.5281/zenodo.25584199": "Economic Simulation & Research Infrastructure",
     "10.5281/zenodo.17720251": "Cosmology / BFSSU & DMF",
     "10.5281/zenodo.17948058": "Cosmology / BFSSU & DMF",
